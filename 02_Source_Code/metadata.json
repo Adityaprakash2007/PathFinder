@@ -1,0 +1,6 @@
+{
+  "name": "PathFinder — AI-Assisted Career Counselling Platform",
+  "description": "AI-assisted career exploration, personalized pathway mapping, cost and scholarship guidance, and safeguarded counsellor workflow for school students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

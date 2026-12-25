@@ -1,0 +1,138 @@
+{
+  "info": {
+    "name": "PathFinder API Collection",
+    "_postman_id": "pathfinder-v2-collection",
+    "description": "Complete Postman v2.1 collection for PathFinder: Auth, RIASEC Quiz, Recommendations, Chat, Colleges/Scholarships/Exams, Roadmaps, Counsellor Triage & Analytics, and Admin CRUD.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "studentToken", "value": "" },
+    { "key": "counsellorToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "roadmapId", "value": "" },
+    { "key": "requestId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01. Health Check",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/health" }
+    },
+    {
+      "name": "02. Guest Student Entry",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Aarav (Class 11)\",\n  \"grade\": \"Class 11\",\n  \"stream\": \"Science (PCB)\",\n  \"subjects\": [\"Biology\", \"Chemistry\", \"English\"],\n  \"interests\": [\"biology\", \"technology\", \"helping\"],\n  \"budgetTier\": \"low\",\n  \"constraints\": \"Prefer government colleges or scholarships\",\n  \"consentAccepted\": true,\n  \"comfortMode\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/guest"
+      }
+    },
+    {
+      "name": "03. Submit 30-Question RIASEC Quiz",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"answers\": {\n    \"1\": 4, \"2\": 5, \"6\": 5, \"7\": 5, \"11\": 4, \"16\": 3, \"21\": 2, \"26\": 3\n  }\n}"
+        },
+        "url": "{{baseUrl}}/api/profile/riasec"
+      }
+    },
+    {
+      "name": "04. List Careers (Low Budget Filter)",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/careers?budget=low" }
+    },
+    {
+      "name": "05. List Colleges (Filter by Exam & Fee)",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/colleges?exam=CUET-UG&feeLevel=low" }
+    },
+    {
+      "name": "06. List Scholarships",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/scholarships" }
+    },
+    {
+      "name": "07. List Entrance Exams",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/exams" }
+    },
+    {
+      "name": "08. Personalized Recommendations",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"grade\": \"Class 11\",\n  \"stream\": \"Science (PCB)\",\n  \"subjects\": [\"Biology\", \"Chemistry\"],\n  \"interests\": [\"biology\", \"coding\", \"research\"],\n  \"budgetTier\": \"low\",\n  \"constraints\": \"Cannot afford private medical colleges\"\n}"
+        },
+        "url": "{{baseUrl}}/api/recommendations"
+      }
+    },
+    {
+      "name": "09. AI Career Chat (Comfort Mode)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"I like biology and computers, what options exist besides MBBS?\",\n  \"comfortMode\": true,\n  \"language\": \"en\",\n  \"history\": []\n}"
+        },
+        "url": "{{baseUrl}}/api/chat"
+      }
+    },
+    {
+      "name": "10. Save Roadmap & Update Milestone Progress",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"completedSteps\": [0, 1]\n}" },
+        "url": "{{baseUrl}}/api/roadmaps/{{roadmapId}}/progress"
+      }
+    },
+    {
+      "name": "11. Submit Anonymous Counsellor Support Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"selectedCareerTitle\": \"Bioinformatics & Computational Biology\",\n  \"studentNote\": \"I feel overwhelmed talking to my parents about not wanting MBBS and need help comparing affordable B.Sc. pathways.\",\n  \"isAnonymous\": true,\n  \"recentMessages\": []\n}"
+        },
+        "url": "{{baseUrl}}/api/requests"
+      }
+    },
+    {
+      "name": "12. Counsellor Analytics",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{counsellorToken}}" }],
+        "url": "{{baseUrl}}/api/counsellor/analytics"
+      }
+    },
+    {
+      "name": "13. Delete Student Profile & Data",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+        "url": "{{baseUrl}}/api/profile"
+      }
+    }
+  ]
+}

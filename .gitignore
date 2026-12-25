@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+**/node_modules/
+dist/
+build/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+.jwt-secret
+**/.jwt-secret
+**/data/
+__pycache__/
+*.pyc
+02_Source_Code/public/PathFinder_Complete_Project.zip

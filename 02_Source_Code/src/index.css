@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --pf-white: #ffffff;
+    --pf-surface-muted: #f4f7fb;
+    --pf-ink: #1e293b;
+    --pf-blue: #3b6fb6;
+    --pf-blue-dark: #2e5696;
+    --pf-navy: #26457a;
+    --pf-indigo: #4f46e5;
+    --pf-indigo-dark: #4338ca;
+    --pf-indigo-soft: #eef2ff;
+    --pf-indigo-border: #c7d2fe;
+    --pf-border: #e2e8f0;
+  }
+
+  .dark {
+    --pf-white: #0b1120;
+    --pf-surface-muted: #111a2e;
+    --pf-ink: #f1f5f9;
+    --pf-border: #1e293b;
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    color: var(--pf-ink);
+    background-color: var(--pf-white);
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--pf-white);
+    color: var(--pf-ink);
+  }
+
+  ::selection {
+    background-color: #3b6fb6;
+    color: #ffffff;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Accessibility Mode: larger readable sizing, crisp high-contrast borders, reduced motion */
+.accessibility-mode {
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.accessibility-mode *,
+.accessibility-mode *::before,
+.accessibility-mode *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+.accessibility-mode button,
+.accessibility-mode a,
+.accessibility-mode input,
+.accessibility-mode select,
+.accessibility-mode textarea {
+  border-color: #2e5696 !important;
+}
+
+.accessibility-mode button:focus-visible,
+.accessibility-mode a:focus-visible,
+.accessibility-mode input:focus-visible,
+.accessibility-mode select:focus-visible,
+.accessibility-mode textarea:focus-visible {
+  outline: 3px solid #3b6fb6 !important;
+  outline-offset: 2px;
+}
